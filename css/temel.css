@@ -28,6 +28,7 @@
   --yazi-yedek: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
   --yazi: Outfit, var(--yazi-yedek);
   --y-kucuk: .875rem;
+  --y-ad: .875rem; /* Yoldaki rakip adı. Uzun adlar dar sütuna sığar. */
   --y-govde: 1.0625rem;
   --y-ara: 1.25rem;
   --y-orta: clamp(1.375rem, 1.2rem + .8vw, 1.75rem);
@@ -42,12 +43,36 @@
 
   /* Boşluk, köşe, gölge */
   --b1: .25rem; --b2: .5rem; --b3: .75rem; --b4: 1rem; --b5: 1.5rem; --b6: 2.25rem; --b7: 4rem;
-  /* Güvenli alan. Çentik ve köşe yuvarlağı altına içerik girmez. */
+  /* Güvenli alan: çentik, Dynamic Island, ana ekran çizgisi ve gezinme düğmeleri. env() yalnız burada okunur.
+     "bas" satırın başladığı yan, "son" bittiği yandır. Arapçada yer değiştirirler. */
   --guvenli-ust: env(safe-area-inset-top, 0px); --guvenli-alt: env(safe-area-inset-bottom, 0px);
-  --kenar: max(clamp(.75rem, 4vw, 3rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --guvenli-bas: env(safe-area-inset-left, 0px); --guvenli-son: env(safe-area-inset-right, 0px);
+  --yon: right;
+  /* Oluk: sayfanın yan boşluğu. Bütün ekranlar --oluk-taban değerinden türer. Sütun sınırı satırı ve zarları ortada toplar. */
+  --oluk-taban: clamp(.75rem, 4vw, 3rem); --oluk: var(--oluk-taban);
+  --sutun: 76rem; --sutun-oyun: 52rem; --sutun-sonuc: 70rem;
+  --oluk-oyun: var(--oluk-taban); --oluk-sonuc: max(var(--oluk-taban), (100vw - var(--sutun-sonuc)) / 2);
+
+  /* Oyun ekranlarının ölçüleri. Boyut sınıfları yalnız bu değerleri değiştirir. */
+  --acilis-sutun: minmax(5.5rem, 2fr) minmax(0, 5fr); --acilis-karakter-en: 100%; --acilis-zar-en: 36rem; --acilis-pay: var(--b3); --karakter-gomme: 3.5rem;
+  --durak-resim: min(88%, 11rem); --durak-resim-son: min(88%, 13rem); --durak-ust: 1.75rem; --kilit-en: 1.125rem; --yildiz-en: 1.125rem;
+  --resim-tek-sutun: 6rem; --ebeveyn-sutun: min(100%, 17rem); --belge-en: 44rem;
+  --resim-kurma: 4.5rem; --rakip-zar-en: 34rem;
+  --siz-en-cok: 42rem; --siz-oran: 60%; --siz-ara: var(--b3); --siz-ust: var(--b4); --siz-alt: var(--b5); --y-siz: var(--y-orta);
+  /* 320 piksel ekranda bile altı düğme 44 pikselin altına inmez. Boşluk buna göre daralır. */
+  --tezgah-en: 100%; --tezgah-ara: min(var(--b2), 1.6vw); --tezgah-taban: calc(6 * var(--dokunma-az) + 5 * var(--b2)); --yuz-ara: var(--b2); --yuz-en: 100%;
+  --resim-duello: 3.5rem; --atilan-en: clamp(5.5rem, 16vh, 13rem); --serit-en: 30rem;
+  --kur-boy: 0; /* Kurma bölümünün en az boyu. Yardımcı düğmeler sığmıyorsa bütünüyle şeridin altına, kaydırma alanına iner. */
+  --kur-boy-yatik: calc(100vh - var(--guvenli-ust) - var(--dokunma) - var(--b1) - max(var(--b1), var(--guvenli-alt))); --kur-boy-dik: calc(100vh - var(--guvenli-ust) - var(--guvenli-alt) - 16rem);
+  --ortu-ust: 7.5rem; --ortu-alt: 10.5rem; /* Yapışkan bölümlerin örttüğü yükseklik. Odaktaki düğme bunların arkasında kalmaz. */
+  --serit-soz-en: 6rem; --serit-dugme-en: 10.25rem; --serit-dugme-cok: 24rem;
+  --hakem-soz-en: 14rem; --hakem-dugme-en: 8rem; --puan-tas: .875rem;
+  --isaret-en: 1.25rem; --isaret-kutu: 1.75rem; --isaret-kutu-kucuk: 1.5rem; --tablo-en: 30rem; --tablo-satir: 2.25rem;
+  --yildiz-sonuc: 2.75rem; --cubuk-en: 36rem; --cubuk-boy: 1rem; --sonuc-dugme-en: 12rem; --sonuc-dugme-cok: 22rem; --onay-dugme-en: 10rem;
+  --karakter-sonuc: 8rem; --dialog-en: 28rem; --pencere-pay: max(1rem, var(--guvenli-bas), var(--guvenli-son)); --pencere-pay-dik: max(1rem, var(--guvenli-ust), var(--guvenli-alt));
   --kose: .875rem;
   --kose-kucuk: .375rem;
-  --dokunma: 3rem;
+  --dokunma: 3rem; --dokunma-az: 2.75rem; --simge: 1.5rem; --tas: 1.375rem;
   --kat-tepe: 6;
   --panel-en: 18rem; --panel-boy: min(26rem, 70vh); --kat-panel: 5; --olcu: 42ch;
   --golge-pencere: 0 .2rem .55rem var(--golge);
@@ -73,6 +98,73 @@
   --ana: var(--tahta); --ana-ust: var(--tahta-acik); --ana-yazi: var(--koyu);
   --yan: var(--krem); --yan-ust: var(--beyaz); --yan-yazi: var(--koyu);
 }
+[dir="rtl"] { --guvenli-bas: env(safe-area-inset-right, 0px); --guvenli-son: env(safe-area-inset-left, 0px); --yon: left; }
+/* İçeriğin yan boşluğu. Her yan kendi çentiğini sayar. Bir ekran --oluk değerini değiştirirse boşluk yeniden hesaplanır. */
+:root, .ekran { --kenar-bas: max(var(--oluk), var(--guvenli-bas)); --kenar-son: max(var(--oluk), var(--guvenli-son)); }
+
+/* Boyut sınıfları. Cihaz adına değil, kullanılabilir alana bakar. Bütün css dosyaları aynı sınırları kullanır.
+   dar    varsayılan                                  dik telefon, dar bölünmüş ekran
+   kısa   yükseklik en çok 32rem                      yatık telefon
+   orta   en az 37.5rem genişlik ve 35rem yükseklik   küçük tablet, açık katlanır, geniş bölünmüş ekran
+   geniş  en az 56rem genişlik ve 38rem yükseklik     tablet, bilgisayar
+   masa   yatık ve en az 35rem genişlik               iki oyuncu yan yana. Boyuttan bağımsızdır.
+   Yol ve sonuç 44rem genişlikten sonra çok sütunlu olur. Açılış, yatık 44rem ya da 56rem genişlikten sonra iki sütunludur. */
+@media (max-width: 25rem) { :root { --acilis-sutun: minmax(0, 6rem) minmax(0, 1fr); } }
+@media screen and (min-width: 56rem), screen and (orientation: landscape) and (min-width: 35rem) and (max-height: 32rem), screen and (orientation: landscape) and (min-width: 44rem) { :root { --acilis-sutun: minmax(0, 6fr) minmax(0, 5fr); --acilis-pay: var(--b5); } }
+@media screen and (min-width: 37.5rem) and (min-height: 35rem) {
+  :root {
+    --acilis-pay: var(--b5); --ortu-ust: 13rem; --ortu-alt: 13rem; --serit-dugme-cok: 30rem; --puan-tas: 1.375rem; --yildiz-sonuc: 3.75rem; --cubuk-boy: 1.5rem;
+    --y-kucuk: 1rem;
+    --y-govde: clamp(1.1875rem, .95rem + .55vmin, 1.375rem);
+    --y-ara: clamp(1.4375rem, 1.1rem + .8vmin, 1.75rem);
+    --y-orta: clamp(1.75rem, 1.3rem + 1vmin, 2.125rem);
+    --y-buyuk: clamp(2.25rem, 1.5rem + 2.2vmin, 3.25rem);
+    --dokunma: 3.5rem; --dokunma-az: 3rem; --simge: 1.875rem; --tas: 2rem; --y-ad: 1rem;
+    /* Ölçüler yüksekliğe de bağlıdır. Alçak tablette ve açık katlanırda altı yüz ve düğmeleri kaydırmadan görünür. */
+    --oluk-oyun: max(var(--oluk-taban), (100vw - var(--sutun-oyun)) / 2);
+    --resim-kurma: clamp(4.5rem, 24vh - 8rem, 8rem); --rakip-zar-en: calc(90vh - 20rem);
+    --siz-en-cok: none; --siz-ara: clamp(.5rem, 4vh - 1.5rem, 1.5rem); --siz-ust: var(--siz-ara); --siz-alt: var(--siz-ara);
+    --tezgah-en: calc(100vh - 17rem); --tezgah-ara: var(--b3);
+    --resim-duello: min(10rem, 15vh, 16vw); --atilan-en: min(17rem, 30vh - 7rem, 27vw); --serit-en: min(100%, 90vh - 17rem);
+    --karakter-sonuc: clamp(12rem, 26vw, 19rem); --dialog-en: 34rem;
+  }
+}
+@media screen and (min-width: 44rem) { :root { --y-ad: 1.0625rem; --yildiz-en: 1.375rem; } }
+/* Masa: sütun ikiye bölündüğü için oluk taban değerine döner. */
+@media screen and (orientation: landscape) and (min-width: 35rem) { :root { --oluk-oyun: var(--oluk-taban); --rakip-zar-en: 11rem; --ortu-ust: 1rem; } }
+@media screen and (orientation: landscape) and (min-width: 44rem) and (min-height: 35rem) {
+  :root {
+    /* Resim, zarın iki satırından artan yeri alır. */
+    --resim-kurma: min(19rem, 28vh, 100vh - var(--guvenli-ust) - var(--guvenli-alt) - 28.5rem); --rakip-zar-en: min(24rem, 40vh);
+    --y-siz: min(var(--y-buyuk), 4.6vh); --siz-en-cok: 50rem;
+    --tezgah-en: 100%; --tezgah-ara: var(--b2); --tezgah-taban: 31rem;
+    --atilan-en: min(24rem, 32vh, 100vh - 27rem); --serit-en: 40rem;
+  }
+}
+/* Dar başlık: 60rem ve altındaki yükseklikte kalan puan başlığın yanına geçer, taşları küçülür. */
+@media screen and (max-height: 60rem) { :root { --tas: .75rem; --siz-ara: var(--b2); } }
+@media screen and (min-width: 37.5rem) and (min-height: 35rem) and (max-height: 45rem) { :root { --tas: .625rem; } }
+/* Alçak: süs küçülür. */
+@media screen and (max-height: 45rem) and (max-width: 37.49rem), screen and (max-height: 34.99rem) { :root { --resim-kurma: 3.25rem; --atilan-en: min(4.75rem, 28vw); --siz-ust: var(--b2); --siz-alt: var(--b2); --siz-ara: var(--b2); } }
+@media screen and (max-height: 45rem) and (max-width: 37.49rem) { :root { --dokunma: var(--dokunma-az); --yuz-ara: var(--b1); --serit-soz-en: 8rem; --serit-dugme-en: 8.5rem;
+    /* Rakip bölümü ile şerit birlikte en az 16rem tutar. Tezgâh ve açıklama kalan yeri doldurur, yardımcı düğmeler kaydırma alanında başlar. */
+    --kur-boy: var(--kur-boy-dik); } }
+@media screen and (max-height: 36rem) and (max-width: 37.49rem) { :root { --siz-ust: var(--b1); --siz-ara: var(--b1); } }
+@media screen and (max-height: 32rem) { :root { --ortu-ust: 1rem; --ortu-alt: 6rem; --karakter-sonuc: 4.5rem; --yildiz-sonuc: 1.75rem; } }
+/* Kısa masa: yatık telefon. Düğmeler en az ölçüye, boşluklar en küçük basamağa iner. Okunan metnin boyu değişmez. */
+@media screen and (orientation: landscape) and (min-width: 35rem) and (max-height: 32rem) {
+  :root {
+    --dokunma: var(--dokunma-az); --y-dev: max(2.5rem, 13vh); --acilis-karakter-en: min(100%, 58vh); --acilis-zar-en: 66vh; --resim-kurma: 2.5rem;
+    --siz-oran: 66%; --siz-ara: var(--b1); --siz-ust: var(--b1); --siz-alt: var(--b1); --yuz-ara: var(--b1); --yuz-en: 12vh;
+    --tas: .375rem; --resim-duello: 2.5rem; --acilis-pay: var(--b2); --serit-soz-en: 10rem; --serit-dugme-en: 9rem;
+  }
+}
+/* 360 piksel ve daha alçak yatık telefonda yardımcı düğmeler şeridin üstüne sığmaz. */
+@media screen and (orientation: landscape) and (min-width: 35rem) and (max-height: 22.99rem) { :root { --kur-boy: var(--kur-boy-yatik); } }
+@media screen and (orientation: landscape) and (min-width: 35rem) and (max-height: 21rem) { :root { --acilis-sutun: minmax(0, 2fr) minmax(0, 1fr); --acilis-karakter-en: min(100%, 23vh); --serit-soz-en: 9rem; --serit-dugme-en: 8rem; } }
+/* Başlık iki sütunlu açılışta kendi sütununa sığar. Alçak tablette başla düğmesine de yer bırakır. */
+@media screen and (min-width: 56rem) and (min-height: 35rem), screen and (orientation: landscape) and (min-width: 44rem) and (min-height: 35rem) { :root { --y-dev: min(11.6vw - .5rem, 12vh, clamp(3.25rem, 1.8rem + 7vw, 7.5rem)); } }
+@media screen and (min-width: 56rem) and (min-height: 38rem) { :root { --y-ad: var(--y-govde); --dokunma: 3.75rem; } }
 @media (prefers-reduced-motion: reduce) { :root { --sure: 1ms; --sure-zar: 1ms; } }
 
 /* Dile göre yazı. Japonca, Korece ve Çince aynı Çin kökenli harfleri farklı çizer, bu yüzden sıra dile göre değişir. */
@@ -85,8 +177,15 @@
 /* Üstü ve altı işaretli yazılar daha yüksek satır ister. Harf sıkıştırma bitişik yazıyı bozar. */
 /* Pipsworth: harfler birbirine değmesin ve ad tek satırda kalsın. */
 :root:lang(en) { --h-afis: .015em; --y-dev: min(18vw, clamp(3.25rem, .25rem + 7.2vw, 6.5rem)); }
+@media screen and (min-width: 37.5rem) and (min-height: 35rem) { :root:lang(en) { --h-afis: .02em; --y-dev: 12vw; } }
+@media screen and (min-width: 56rem) and (min-height: 35rem), screen and (orientation: landscape) and (min-width: 44rem) and (min-height: 35rem) { :root:lang(en) { --y-dev: min(9.6vw - .5rem, 6.75rem); } }
+@media screen and (orientation: landscape) and (min-width: 35rem) and (max-height: 32rem) { :root:lang(en) { --h-afis: .02em; --y-dev: max(2.5rem, 13vh); } }
 :root:lang(ar), :root:lang(hi), :root:lang(th) { --s-afis: 1.25; --s-baslik: 1.35; --s-sik: 1.4; --s-orta: 1.5; --s-govde: 1.7; --h-afis: 0; --h-baslik: 0; }
 :root:lang(ja), :root:lang(ko), :root:lang(zh) { --s-afis: 1.1; --s-baslik: 1.25; --s-govde: 1.7; --h-afis: 0; --h-baslik: 0; }
+@media screen and (orientation: landscape) and (min-width: 35rem) and (max-height: 24rem) { :root:lang(ar), :root:lang(hi), :root:lang(th) { --yuz-en: 10vh; } }
+/* Kurma metni uzun olan dillerde yardımcı düğmeler alçak telefonda şeridin üstüne sığmaz. */
+@media screen and (orientation: landscape) and (min-width: 35rem) and (max-height: 24rem) { :root:lang(el), :root:lang(id), :root:lang(ja), :root:lang(nl), :root:lang(pl), :root:lang(ru), :root:lang(uk), :root:lang(vi) { --kur-boy: var(--kur-boy-yatik); } }
+@media screen and (max-width: 37.49rem) and (min-height: 45.01rem) and (max-height: 52rem) { :root:lang(el), :root:lang(es), :root:lang(it), :root:lang(ja), :root:lang(pl), :root:lang(ru), :root:lang(uk) { --kur-boy: var(--kur-boy-dik); } }
 :root:lang(vi) { --s-afis: 1.1; --s-baslik: 1.25; }
 :root:lang(ru), :root:lang(uk), :root:lang(el) { --s-afis: 1; }
 
@@ -112,7 +211,7 @@ h1, h2, h3 { line-height: var(--s-baslik); font-weight: var(--kalin); letter-spa
 .dugme-ana:hover { background: var(--ana-ust); }
 .dugme:active { transform: translateY(var(--basma)); }
 .dugme[aria-disabled="true"] { background: transparent; color: inherit; font-weight: var(--duz); cursor: not-allowed; transform: none; }
-.geri { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; font-weight: var(--yarikalin); text-underline-offset: var(--baglanti-bosluk); text-decoration-thickness: var(--baglanti-cizgi); }
+.geri { display: inline-flex; align-items: center; max-width: 100%; overflow-wrap: anywhere; min-height: var(--dokunma-az); color: inherit; font-weight: var(--yarikalin); text-underline-offset: var(--baglanti-bosluk); text-decoration-thickness: var(--baglanti-cizgi); }
 
 /* Odak. Çevreyi sarmaz, metnin veya simgenin altına kalın çizgi koyar. */
 :focus-visible { outline: none; }

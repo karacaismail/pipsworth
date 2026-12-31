@@ -1,12 +1,14 @@
 /* Okunan sayfalar: gizlilik bildirimi ve dil tanıtım sayfaları. Tokenlar css/temel.css içindedir. */
 body { padding-bottom: var(--guvenli-alt); background: var(--krem); }
-.belge-ust { padding: calc(var(--b3) + var(--guvenli-ust)) var(--kenar) var(--b5); background: var(--rakip); color: var(--krem); }
-.belge-ust > *, .belge > * { max-width: 44rem; margin-inline: auto; }
+/* Kayan yazı çentiğin altından geçmesin. */
+body::before { content: ""; position: fixed; z-index: var(--kat-tepe); inset-block-start: 0; inset-inline: 0; height: var(--guvenli-ust); background: var(--rakip); }
+.belge-ust { padding-block: calc(var(--b3) + var(--guvenli-ust)) var(--b5); padding-inline: var(--kenar-bas) var(--kenar-son); background: var(--rakip); color: var(--krem); }
+.belge-ust > *, .belge > * { max-width: var(--belge-en); margin-inline: auto; }
 .belge-ust nav { display: flex; flex-wrap: wrap; gap: 0 var(--b5); }
 .belge-ust h1 { margin-top: var(--b3); hyphens: manual; font-size: var(--y-buyuk); font-weight: var(--agir); }
 .belge-ust p { margin-top: var(--b3); font-size: var(--y-ara); line-height: var(--s-orta); }
 .belge-ust .dugme { margin-top: var(--b4); }
-.belge { padding: var(--b2) var(--kenar) var(--b7); --ana: var(--siz); --ana-ust: var(--siz-koyu); --ana-yazi: var(--krem); --yan: var(--tahta-acik); --yan-ust: var(--tahta); }
+.belge { padding-block: var(--b2) var(--b7); padding-inline: var(--kenar-bas) var(--kenar-son); --ana: var(--siz); --ana-ust: var(--siz-koyu); --ana-yazi: var(--krem); --yan: var(--tahta-acik); --yan-ust: var(--tahta); }
 .belge h2 { margin-top: var(--b6); margin-bottom: var(--b2); font-size: var(--y-orta); }
 .belge h3 { margin-top: var(--b4); margin-bottom: var(--b1); font-size: var(--y-ara); }
 .belge p + p, .belge li + li { margin-top: var(--b2); }
@@ -18,6 +20,6 @@ body { padding-bottom: var(--guvenli-alt); background: var(--krem); }
 .belge-diller { display: flex; flex-wrap: wrap; gap: 0 var(--b5); padding: 0; list-style: none; }
 .belge .belge-diller { padding-inline-start: 0; }
 .belge-diller li + li { margin-top: 0; }
-.belge-diller a { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--yazi); }
+.belge-diller a { display: inline-flex; align-items: center; min-height: var(--dokunma-az); font-family: var(--yazi); }
 /* Uygulama kabuğunda web sitesine özgü bölümler görünmez. */
 [data-kabuk] .yalniz-web { display: none; }
