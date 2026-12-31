@@ -1,0 +1,6 @@
+# Bu dosya yalnız alan adının kökünde okunur. Alt yolda (proje sayfası) arama motorları onu görmez.
+# Site haritası sayfalardaki <link rel="sitemap"> ile ve arama konsolundan da bildirilir.
+User-agent: *
+Allow: /
+
+Sitemap: https://karacaismail.github.io/pipsworth/sitemap.xml

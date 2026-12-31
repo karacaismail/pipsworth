@@ -1,0 +1,25 @@
+{
+  "name": "Pipsworth",
+  "short_name": "Pipsworth",
+  "description": "See your opponent’s die, then build a better one with 21 points. A game that teaches kids to compare chances. No ads, no data collection.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#b93319",
+  "theme_color": "#b93319",
+  "categories": [
+    "games",
+    "education",
+    "kids"
+  ],
+  "icons": [
+    {
+      "src": "ikon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

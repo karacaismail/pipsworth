@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Pipsworth print set</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="preload" href="yazi/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/temel.css">
+<link rel="stylesheet" href="css/yazdir.css">
+<script type="module" src="js/yazdir.js"></script>
+</head>
+<body>
+<nav class="arac" data-m-aria="baski.baslik">
+  <a class="geri" data-sayfa="oyun" data-m="baski.don" href="index.html"></a>
+  <p data-m="baski.kagit"></p>
+  <div class="arac-isler"><div data-dil-secici></div><button type="button" id="yazdir" class="dugme dugme-ana" data-m="baski.yazdir"></button></div>
+</nav>
+<noscript><p class="arac"><span lang="en">The print set needs JavaScript turned on in your browser.</span> <span lang="tr">Set için tarayıcıda JavaScript açık olmalı.</span></p></noscript>
+<main>
+  <section class="sayfa kapak">
+    <header><h1 data-m="oyun.ad"></h1><p data-m="acilis.soz"></p></header>
+    <div id="kapak-resim" class="kapak-resim"></div>
+    <div class="kurallar">
+      <div>
+        <h2 data-m="baski.hazirlikBaslik"></h2>
+        <ul id="hazirlik"></ul>
+        <h2 data-m="baski.kartBaslik"></h2>
+        <p data-m="baski.kartSoz"></p>
+        <div id="ornek" class="ornek-kart"></div>
+      </div>
+      <div>
+        <h2 data-m="baski.oyunBaslik"></h2>
+        <ol id="adimlar"></ol>
+        <h2 data-m="baski.gecBaslik"></h2>
+        <p data-m="baski.gec"></p>
+      </div>
+    </div>
+  </section>
+  <section class="sayfa" aria-labelledby="kart-baslik"><h2 id="kart-baslik" data-m="baski.kartlar"></h2><div id="kartlar" class="kartlar"></div></section>
+  <section class="sayfa" aria-labelledby="zar-baslik">
+    <h2 id="zar-baslik" data-m="baski.zarlar"></h2>
+    <p data-m="baski.zarSoz"></p>
+    <div id="acilimlar" class="acilimlar"></div>
+  </section>
+  <section class="sayfa" aria-labelledby="tablo-baslik">
+    <h2 id="tablo-baslik" data-m="baski.tablo"></h2>
+    <p id="tablo-soz"></p>
+    <p id="anahtar" class="anahtar"></p>
+    <div id="tablolar" class="tablolar"></div>
+  </section>
+</main>
+</body>
+</html>

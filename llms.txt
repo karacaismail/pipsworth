@@ -1,0 +1,50 @@
+# Pipsworth (Zar Ustası)
+
+> See your opponent’s die, then build a better one with 21 points. A game that teaches kids to compare chances. No ads, no data collection.
+
+Pipsworth is a single-player browser game for children. Its Turkish name is Zar Ustası. Developer: İsmail Karaca.
+
+## What it is
+
+- Your child compares two dice across 36 outcomes. They learn to tell a good plan from luck.
+- Stars come from the plan. Winning the duel by luck is not enough.
+- There are 20 opponents, from easy to hard. Beat an opponent to unlock the next one.
+- A printable A4 set lets children play without a screen.
+
+## Who it is for
+
+- For children who can add and compare numbers. There are short sentences to read on screen.
+- No age range is stated by the developer.
+
+## Rules
+
+1. Look at your opponent’s six faces.
+2. Spread 21 points over your own six faces.
+3. Each face must be 0 to 9.
+4. Both sides roll together. The higher number takes the round.
+5. If the numbers are equal, nobody takes the round.
+6. First to win 5 rounds takes the duel.
+
+An opponent is passed when the player's die wins more of the 36 equally likely outcomes than it loses. Winning the duel by luck does not pass the opponent. Stars (1 to 3) depend on the gap between winning and losing outcomes.
+
+## Privacy
+
+- No accounts, ads, betting or purchases. The game collects no data.
+- Progress stays on this device only.
+- The game sends no information to any server. The web version only downloads its own files.
+- Only two things are stored, on the device: progress and the chosen language.
+
+## Languages
+
+21 languages: [Bahasa Indonesia](https://karacaismail.github.io/pipsworth/id/), [Deutsch](https://karacaismail.github.io/pipsworth/de/), [English](https://karacaismail.github.io/pipsworth/en/), [Español](https://karacaismail.github.io/pipsworth/es/), [Français](https://karacaismail.github.io/pipsworth/fr/), [Italiano](https://karacaismail.github.io/pipsworth/it/), [Nederlands](https://karacaismail.github.io/pipsworth/nl/), [Polski](https://karacaismail.github.io/pipsworth/pl/), [Português](https://karacaismail.github.io/pipsworth/pt/), [Svenska](https://karacaismail.github.io/pipsworth/sv/), [Tiếng Việt](https://karacaismail.github.io/pipsworth/vi/), [Türkçe](https://karacaismail.github.io/pipsworth/tr/), [Ελληνικά](https://karacaismail.github.io/pipsworth/el/), [Русский](https://karacaismail.github.io/pipsworth/ru/), [Українська](https://karacaismail.github.io/pipsworth/uk/), [العربية](https://karacaismail.github.io/pipsworth/ar/), [हिन्दी](https://karacaismail.github.io/pipsworth/hi/), [ไทย](https://karacaismail.github.io/pipsworth/th/), [한국어](https://karacaismail.github.io/pipsworth/ko/), [日本語](https://karacaismail.github.io/pipsworth/ja/), [简体中文](https://karacaismail.github.io/pipsworth/zh-Hans/).
+
+## Links
+
+- [Play the game](https://karacaismail.github.io/pipsworth/)
+- [Print set](https://karacaismail.github.io/pipsworth/yazdir.html)
+- [Privacy notice, English](https://karacaismail.github.io/pipsworth/privacy.html)
+- [Gizlilik bildirimi, Türkçe](https://karacaismail.github.io/pipsworth/gizlilik.html)
+
+## Contact
+
+İsmail Karaca, ismail@karacaismail.com

@@ -1,0 +1,2 @@
+/* JavaScript kapalıyken boş oyun ekranları görünmez. Bu dosya yalnız <noscript> içinden yüklenir. */
+.ekran, dialog { display: none; }

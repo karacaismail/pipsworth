@@ -1,0 +1,166 @@
+/* Ortak tokenlar, yazı tipi, düğme, zar ve çizim renkleri. Oyun ve baskı seti birlikte kullanır. */
+@font-face { font-family: Outfit; src: url(../yazi/outfit-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Outfit; src: url(../yazi/outfit-latin-ext.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB; }
+
+:root {
+  /* Yüzeyler. Rakip hep kiremit, oyuncu hep deniz mavisi, yol hep hardal. */
+  --koyu: #1b2a2e;
+  --krem: #fff4d6;
+  --rakip: #b93319;
+  --rakip-koyu: #9c2811;
+  --siz: #0f5560;
+  --siz-koyu: #0a424b;
+  --tahta: #f3b431;
+  --tahta-koyu: #dd9a17;
+  --tahta-acik: #ffd36b;
+  --golge: rgb(27 42 46 / .28);
+  --perde: rgb(27 42 46 / .7);
+  --soluk: .5; --silik: .12;
+
+  /* Karakter boyaları */
+  --kahve: #7c4427; --toprak: #ac6a34; --bej: #e3b588; --turuncu: #e2772a; --sari: #f3b431;
+  --kirmizi: #b93319; --mercan: #dd6a4c; --bordo: #6d2418; --pembe: #f0a78f;
+  --mavi: #0f6a78; --gece: #28434f; --mavigri: #7b9ea6; --gri: #87928d; --acikgri: #d5dad0;
+  --orman: #2f5d3c; --yesil: #5d9150; --fistik: #a9c46c; --beyaz: #ffffff;
+
+  /* Yazı */
+  /* Outfit yalnız Latin harf taşır. Öbür yazılar cihazın kendi yazı tipine düşer. */
+  --yazi-yedek: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --yazi: Outfit, var(--yazi-yedek);
+  --y-kucuk: .875rem;
+  --y-govde: 1.0625rem;
+  --y-ara: 1.25rem;
+  --y-orta: clamp(1.375rem, 1.2rem + .8vw, 1.75rem);
+  --y-buyuk: clamp(1.75rem, 1.4rem + 1.7vw, 2.75rem);
+  --y-dev: min(19vw, clamp(3.25rem, 1.8rem + 7vw, 7.5rem));
+  --y-kart: 1.3125rem;
+  --y-afis: clamp(3.25rem, 14vw, 27mm);
+  --y-baski-baslik: min(11vw, var(--y-orta));
+  --agir: 900; --kalin: 800; --yarikalin: 650; --duz: 420;
+  --s-afis: .88; --s-tek: 1; --s-baslik: 1.1; --s-sik: 1.2; --s-orta: 1.3; --s-govde: 1.5;
+  --h-afis: -.045em; --h-baslik: -.015em;
+
+  /* Boşluk, köşe, gölge */
+  --b1: .25rem; --b2: .5rem; --b3: .75rem; --b4: 1rem; --b5: 1.5rem; --b6: 2.25rem; --b7: 4rem;
+  /* Güvenli alan. Çentik ve köşe yuvarlağı altına içerik girmez. */
+  --guvenli-ust: env(safe-area-inset-top, 0px); --guvenli-alt: env(safe-area-inset-bottom, 0px);
+  --kenar: max(clamp(.75rem, 4vw, 3rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --kose: .875rem;
+  --kose-kucuk: .375rem;
+  --dokunma: 3rem;
+  --kat-tepe: 6;
+  --panel-en: 18rem; --panel-boy: min(26rem, 70vh); --kat-panel: 5; --olcu: 42ch;
+  --golge-pencere: 0 .2rem .55rem var(--golge);
+  --golge-serit: 0 -.3rem .9rem var(--golge);
+  --golge-tas: 0 3px 3px var(--golge);
+  --golge-yuz: 0 2px 3px var(--golge);
+  --golge-atilan: 0 4px 6px var(--golge);
+
+  /* Çizgi ve odak */
+  --odak-cizgi: 4px; --odak-bosluk: 6px; --odak-bosluk-dar: 4px; --odak-zorlu: 2px;
+  --baglanti-cizgi: 1px; --baglanti-bosluk: .25em;
+  --isaret-cizgi: 3px; --isaret-bosluk: 3px;
+  --cizgi: 2px; --cizgi-yildiz: 1.8; --cizgi-simge: 3.5; --cizgi-simge-ince: 1.5;
+  --basma: 2px;
+  --cizgi-kesim: 10; --cizgi-kesim-hat: 14; --cizgi-kesim-hortum: 30; --cizgi-yol: 18;
+
+  /* Hareket */
+  --egri: cubic-bezier(.65, 0, .35, 1);
+  --sure: 160ms;
+  --sure-zar: 320ms;
+
+  /* Düğme durumları. Yüzeyler bunları değiştirir. */
+  --ana: var(--tahta); --ana-ust: var(--tahta-acik); --ana-yazi: var(--koyu);
+  --yan: var(--krem); --yan-ust: var(--beyaz); --yan-yazi: var(--koyu);
+}
+@media (prefers-reduced-motion: reduce) { :root { --sure: 1ms; --sure-zar: 1ms; } }
+
+/* Dile göre yazı. Japonca, Korece ve Çince aynı Çin kökenli harfleri farklı çizer, bu yüzden sıra dile göre değişir. */
+:lang(ar) { --yazi: Outfit, "SF Arabic", "Geeza Pro", "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, var(--yazi-yedek); }
+:lang(hi) { --yazi: Outfit, "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", Mangal, var(--yazi-yedek); }
+:lang(th) { --yazi: Outfit, Thonburi, "Sukhumvit Set", "Noto Sans Thai", "Leelawadee UI", Tahoma, var(--yazi-yedek); }
+:lang(ja) { --yazi: Outfit, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "Noto Sans JP", var(--yazi-yedek); }
+:lang(ko) { --yazi: Outfit, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", var(--yazi-yedek); }
+:lang(zh) { --yazi: Outfit, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", var(--yazi-yedek); }
+/* Üstü ve altı işaretli yazılar daha yüksek satır ister. Harf sıkıştırma bitişik yazıyı bozar. */
+:root:lang(ar), :root:lang(hi), :root:lang(th) { --s-afis: 1.25; --s-baslik: 1.35; --s-sik: 1.4; --s-orta: 1.5; --s-govde: 1.7; --h-afis: 0; --h-baslik: 0; }
+:root:lang(ja), :root:lang(ko), :root:lang(zh) { --s-afis: 1.1; --s-baslik: 1.25; --s-govde: 1.7; --h-afis: 0; --h-baslik: 0; }
+:root:lang(vi) { --s-afis: 1.1; --s-baslik: 1.25; }
+:root:lang(ru), :root:lang(uk), :root:lang(el) { --s-afis: 1; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; overflow-wrap: break-word; font: var(--duz) var(--y-govde)/var(--s-govde) var(--yazi); color: var(--koyu); background: var(--tahta); }
+h1, h2, h3, p, ul, ol { margin: 0; }
+/* Korecede satır hece ortasından değil, kelime arasından bölünür. */
+:root:lang(ko) body { word-break: keep-all; }
+h1, h2, h3 { line-height: var(--s-baslik); font-weight: var(--kalin); letter-spacing: var(--h-baslik); text-wrap: balance; }
+[hidden] { display: none !important; }
+.gizli-yazi { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.dugme {
+  display: inline-flex; align-items: center; justify-content: center; min-height: var(--dokunma);
+  padding: var(--b2) var(--b4); border: 0; border-radius: var(--kose);
+  background: var(--yan); color: var(--yan-yazi); font: var(--yarikalin) var(--y-govde)/var(--s-sik) var(--yazi);
+  text-align: center; text-decoration: none; cursor: pointer; touch-action: manipulation;
+  transition: background-color var(--sure) var(--egri), transform var(--sure) var(--egri);
+}
+.dugme:hover { background: var(--yan-ust); }
+.dugme-ana { background: var(--ana); color: var(--ana-yazi); font-weight: var(--kalin); }
+.dugme-ana:hover { background: var(--ana-ust); }
+.dugme:active { transform: translateY(var(--basma)); }
+.dugme[aria-disabled="true"] { background: transparent; color: inherit; font-weight: var(--duz); cursor: not-allowed; transform: none; }
+.geri { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; font-weight: var(--yarikalin); text-underline-offset: var(--baglanti-bosluk); text-decoration-thickness: var(--baglanti-cizgi); }
+
+/* Odak. Çevreyi sarmaz, metnin veya simgenin altına kalın çizgi koyar. */
+:focus-visible { outline: none; }
+[data-klavye] :focus-visible { text-decoration: underline var(--odak-cizgi); text-underline-offset: var(--odak-bosluk); }
+@media (forced-colors: active) { [data-klavye] :focus-visible { outline: var(--odak-zorlu) solid CanvasText; } }
+
+/* Dil seçici. Düğme kapalı durumu, liste açılan paneli gösterir. */
+.dil { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+.dil-dugme { gap: var(--b2); }
+.dil-ad { font-family: var(--yazi); }
+.dil-simge, .dil-ok, .dil-tik { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: var(--cizgi); stroke-linecap: round; stroke-linejoin: round; }
+.dil-ok { transition: transform var(--sure) var(--egri); }
+.dil-dugme[aria-expanded="true"] .dil-ok { transform: rotate(180deg); }
+.dil-liste {
+  position: absolute; z-index: var(--kat-panel); inset-block-start: calc(100% + var(--b1)); inset-inline-end: 0;
+  width: min(var(--panel-en), 100%); max-height: var(--panel-boy); margin: 0; padding: var(--b1) 0; overflow-y: auto; overscroll-behavior: contain; list-style: none;
+  border-radius: var(--kose); background: var(--krem); color: var(--koyu); box-shadow: var(--golge-pencere);
+  visibility: hidden; opacity: 0; transition: opacity var(--sure) var(--egri), visibility var(--sure) var(--egri);
+}
+/* Açılırken liste hemen görünür olur ki odak seçeneğe gidebilsin. Kapanırken solma bitince gizlenir. */
+.dil[data-acik] .dil-liste { visibility: visible; opacity: 1; transition: opacity var(--sure) var(--egri); }
+.dil-liste li { display: flex; align-items: center; justify-content: space-between; gap: var(--b3); min-height: var(--dokunma); padding: var(--b1) var(--b4); line-height: var(--s-sik); cursor: pointer; transition: background-color var(--sure) var(--egri); }
+.dil-liste li:hover { background: var(--tahta-acik); }
+.dil-liste [aria-selected="true"] { font-weight: var(--kalin); }
+.dil-liste [aria-selected="false"] .dil-tik { visibility: hidden; }
+.dil-not { flex: 1 0 100%; margin-top: var(--b1); text-align: end; font-weight: var(--yarikalin); }
+.dil-not:empty { display: none; }
+.dil-dugme:focus-visible, .dil-liste li:focus-visible { text-decoration: none; }
+[data-klavye] .dil-dugme:focus-visible, [data-klavye] .dil-liste li:focus-visible { text-decoration: none; }
+[data-klavye] .dil-dugme:focus-visible .dil-ad, [data-klavye] .dil-liste li:focus-visible .dil-ad { text-decoration: underline var(--odak-cizgi); text-underline-offset: var(--odak-bosluk-dar); }
+
+/* Zar yüzü */
+.yuz { display: block; width: 100%; height: auto; overflow: visible; }
+.yuz-govde { fill: var(--krem); }
+.yuz-nokta { fill: var(--koyu); }
+.zar-sirasi { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: min(var(--b2), 2.5vw); }
+.yuz-kutu { display: block; text-align: center; }
+.yuz-kutu b { display: block; font-weight: var(--yarikalin); font-size: var(--y-govde); line-height: var(--s-orta); font-variant-numeric: tabular-nums; }
+
+/* Karakterler kartondan kesilmiş oyun taşı gibi krem kenarlıdır. */
+.karakter { display: block; width: 100%; height: auto; overflow: visible; }
+.kesim { filter: drop-shadow(var(--golge-tas)); }
+.kesim.kesim * { fill: var(--krem); stroke: var(--krem); stroke-width: var(--cizgi-kesim); stroke-linejoin: round; stroke-linecap: round; }
+.kesim.kesim [class^="c-"] { fill: none; stroke-width: var(--cizgi-kesim-hat); }
+.kesim.kesim .c-mavigri { stroke-width: var(--cizgi-kesim-hortum); }
+[class^="c-"] { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.r-koyu { fill: var(--koyu); } .r-krem { fill: var(--krem); } .r-kahve { fill: var(--kahve); } .r-toprak { fill: var(--toprak); }
+.r-bej { fill: var(--bej); } .r-turuncu { fill: var(--turuncu); } .r-sari { fill: var(--sari); } .r-kirmizi { fill: var(--kirmizi); }
+.r-mercan { fill: var(--mercan); } .r-bordo { fill: var(--bordo); } .r-pembe { fill: var(--pembe); } .r-mavi { fill: var(--mavi); }
+.r-gece { fill: var(--gece); } .r-mavigri { fill: var(--mavigri); } .r-gri { fill: var(--gri); } .r-acikgri { fill: var(--acikgri); }
+.r-orman { fill: var(--orman); } .r-yesil { fill: var(--yesil); } .r-fistik { fill: var(--fistik); } .r-beyaz { fill: var(--beyaz); }
+.c-koyu { stroke: var(--koyu); } .c-krem { stroke: var(--krem); } .c-kahve { stroke: var(--kahve); } .c-toprak { stroke: var(--toprak); }
+.c-sari { stroke: var(--sari); } .c-gece { stroke: var(--gece); } .c-mavigri { stroke: var(--mavigri); } .c-bordo { stroke: var(--bordo); } .c-pembe { stroke: var(--pembe); }
