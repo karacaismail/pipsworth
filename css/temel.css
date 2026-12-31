@@ -83,6 +83,8 @@
 :lang(ko) { --yazi: Outfit, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", var(--yazi-yedek); }
 :lang(zh) { --yazi: Outfit, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", var(--yazi-yedek); }
 /* Üstü ve altı işaretli yazılar daha yüksek satır ister. Harf sıkıştırma bitişik yazıyı bozar. */
+/* Pipsworth: harfler birbirine değmesin ve ad tek satırda kalsın. */
+:root:lang(en) { --h-afis: .015em; --y-dev: min(18vw, clamp(3.25rem, .25rem + 7.2vw, 6.5rem)); }
 :root:lang(ar), :root:lang(hi), :root:lang(th) { --s-afis: 1.25; --s-baslik: 1.35; --s-sik: 1.4; --s-orta: 1.5; --s-govde: 1.7; --h-afis: 0; --h-baslik: 0; }
 :root:lang(ja), :root:lang(ko), :root:lang(zh) { --s-afis: 1.1; --s-baslik: 1.25; --s-govde: 1.7; --h-afis: 0; --h-baslik: 0; }
 :root:lang(vi) { --s-afis: 1.1; --s-baslik: 1.25; }

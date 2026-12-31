@@ -6,4 +6,4 @@ export const TABAN_ADRES = 'https://karacaismail.github.io/pipsworth/';
 export const KAPAK_YOLU = 'magaza/gorsel/kapak-{dil}.png';
 export const KAPAK_BOYUT = [1024, 500];
 export const GELISTIRICI = 'İsmail Karaca';
-export const ILETISIM = 'ismail@karacaismail.com';
+export const ILETISIM = 'karacahanismail@gmail.com';
