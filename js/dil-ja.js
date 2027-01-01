@@ -39,7 +39,7 @@ export default {
   'ebeveyn.guven2': 'きろくはこの端末だけに保存されます。',
   'ebeveyn.gizlilik': 'プライバシーのお知らせを読む（英語）',
   'ebeveyn.baskiBaslik': '画面なしであそぶ',
-  'ebeveyn.baski': 'あいてカードと白いサイコロを紙に印刷します。ふつうのサイコロ、ペン、はさみ、のりが必要です。',
+  'ebeveyn.baski': 'さいしょの3まいのあいてカード、白いサイコロ1つ、表1つを紙に印刷します。ふつうのサイコロ、ペン、はさみ、のりが必要です。',
   'ebeveyn.baskiAc': '印刷セットをひらく',
   'onay.baslik': 'きろくを消しますか',
   'onay.soz': '星と、作ったサイコロが消えます。消したすぐあとなら、もとにもどせます。',
@@ -147,7 +147,7 @@ export default {
   ],
   'baski.baslik': '{oyun} 印刷セット',
   'baski.don': 'ゲームにもどる',
-  'baski.kagit': 'A4の紙に、100パーセントの大きさで印刷します。白黒プリンターでもだいじょうぶです。',
+  'baski.kagit': 'A4の紙に、100パーセントの大きさで印刷します。白黒プリンターでもだいじょうぶです。紙の片面だけに印刷してください。',
   'baski.yazdir': '印刷する',
   'baski.hazirlikBaslik': 'じゅんび',
   'baski.hazirlik': [

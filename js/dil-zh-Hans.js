@@ -39,7 +39,7 @@ export default {
   'ebeveyn.guven2': '进度只保存在这台设备上。',
   'ebeveyn.gizlilik': '阅读隐私说明（英文）',
   'ebeveyn.baskiBaslik': '不用屏幕也能玩',
-  'ebeveyn.baski': '把对手卡片和空白骰子打印在纸上。还需要一个普通骰子、笔、剪刀和胶水。',
+  'ebeveyn.baski': '把前3张对手卡片、一个空白骰子和一张表格打印在纸上。还需要一个普通骰子、笔、剪刀和胶水。',
   'ebeveyn.baskiAc': '打开打印套装',
   'onay.baslik': '要清除进度吗？',
   'onay.soz': '你的星星和做好的骰子都会被清除。清除后可以马上撤销。',
@@ -147,7 +147,7 @@ export default {
   ],
   'baski.baslik': '{oyun}打印套装',
   'baski.don': '回到游戏',
-  'baski.kagit': '请用A4纸按100%比例打印。黑白打印机也可以。',
+  'baski.kagit': '请用A4纸按100%比例打印。黑白打印机也可以。只在纸的一面打印。',
   'baski.yazdir': '打印',
   'baski.hazirlikBaslik': '准备',
   'baski.hazirlik': [

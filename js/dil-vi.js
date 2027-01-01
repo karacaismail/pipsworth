@@ -39,7 +39,7 @@ export default {
   'ebeveyn.guven2': 'Tiến độ chỉ nằm trên thiết bị này.',
   'ebeveyn.gizlilik': 'Đọc thông báo quyền riêng tư (tiếng Anh)',
   'ebeveyn.baskiBaslik': 'Chơi không cần màn hình',
-  'ebeveyn.baski': 'Hãy in thẻ đối thủ và xúc xắc trống. Cần một viên xúc xắc thường, bút, kéo và keo dán.',
+  'ebeveyn.baski': 'Hãy in thẻ của 3 đối thủ đầu tiên, một xúc xắc trống và một bảng. Cần một viên xúc xắc thường, bút, kéo và keo dán.',
   'ebeveyn.baskiAc': 'Mở bộ in',
   'onay.baslik': 'Xóa tiến độ?',
   'onay.soz': 'Các ngôi sao và xúc xắc bạn đã tạo sẽ bị xóa. Ngay sau đó bạn có thể hoàn tác.',
@@ -147,7 +147,7 @@ export default {
   ],
   'baski.baslik': 'Bộ in {oyun}',
   'baski.don': 'Về trò chơi',
-  'baski.kagit': 'Hãy in trên giấy A4 với tỉ lệ 100 phần trăm. Máy in đen trắng cũng được.',
+  'baski.kagit': 'Hãy in trên giấy A4 với tỉ lệ 100 phần trăm. Máy in đen trắng cũng được. Chỉ in trên một mặt giấy.',
   'baski.yazdir': 'In',
   'baski.hazirlikBaslik': 'Chuẩn bị',
   'baski.hazirlik': [

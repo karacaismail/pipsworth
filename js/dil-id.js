@@ -39,7 +39,7 @@ export default {
   'ebeveyn.guven2': 'Kemajuan hanya tersimpan di perangkat ini.',
   'ebeveyn.gizlilik': 'Baca pemberitahuan privasi (bahasa Inggris)',
   'ebeveyn.baskiBaslik': 'Bermain tanpa layar',
-  'ebeveyn.baski': 'Cetak kartu lawan dan dadu kosong. Perlu satu dadu biasa, pena, gunting, dan lem.',
+  'ebeveyn.baski': 'Cetak 3 kartu lawan pertama, satu dadu kosong, dan satu tabel. Perlu satu dadu biasa, pena, gunting, dan lem.',
   'ebeveyn.baskiAc': 'Buka set cetak',
   'onay.baslik': 'Hapus kemajuan?',
   'onay.soz': 'Bintang dan dadu yang kamu susun akan dihapus. Kamu bisa mengurungkannya segera setelah itu.',
@@ -147,7 +147,7 @@ export default {
   ],
   'baski.baslik': 'Set cetak {oyun}',
   'baski.don': 'Kembali ke permainan',
-  'baski.kagit': 'Cetak di kertas A4 dengan skala 100 persen. Pencetak hitam putih juga cukup.',
+  'baski.kagit': 'Cetak di kertas A4 dengan skala 100 persen. Pencetak hitam putih juga cukup. Cetak di satu sisi kertas saja.',
   'baski.yazdir': 'Cetak',
   'baski.hazirlikBaslik': 'Persiapan',
   'baski.hazirlik': [

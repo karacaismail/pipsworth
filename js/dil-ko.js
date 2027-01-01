@@ -39,7 +39,7 @@ export default {
   'ebeveyn.guven2': '기록은 이 기기에만 남습니다.',
   'ebeveyn.gizlilik': '개인정보 안내 읽기 (영어)',
   'ebeveyn.baskiBaslik': '화면 없이 놀기',
-  'ebeveyn.baski': '상대 카드와 빈 주사위를 종이에 인쇄하세요. 보통 주사위, 펜, 가위, 풀이 필요합니다.',
+  'ebeveyn.baski': '처음 상대 카드 3장, 빈 주사위 1개, 표 1개를 종이에 인쇄하세요. 보통 주사위, 펜, 가위, 풀이 필요합니다.',
   'ebeveyn.baskiAc': '인쇄용 세트 열기',
   'onay.baslik': '기록을 지울까요?',
   'onay.soz': '별과 만든 주사위가 지워져요. 지운 바로 뒤에는 되돌릴 수 있어요.',
@@ -147,7 +147,7 @@ export default {
   ],
   'baski.baslik': '{oyun} 인쇄용 세트',
   'baski.don': '게임으로 돌아가기',
-  'baski.kagit': 'A4 종이에 100퍼센트 크기로 인쇄하세요. 흑백 프린터도 괜찮아요.',
+  'baski.kagit': 'A4 종이에 100퍼센트 크기로 인쇄하세요. 흑백 프린터도 괜찮아요. 종이 한 면에만 인쇄하세요.',
   'baski.yazdir': '인쇄하기',
   'baski.hazirlikBaslik': '준비',
   'baski.hazirlik': [
