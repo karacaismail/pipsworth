@@ -87,6 +87,9 @@ const YILDIZ = 'M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.
 export const yildizlar = (n) => `<span class="yildizlar">${[1, 2, 3].map((i) => `<svg viewBox="0 0 24 24" aria-hidden="true" class="${i <= n ? 'dolu' : 'bos'}"><path d="${YILDIZ}"/></svg>`).join('')}<span class="gizli-yazi">${mk('yildiz.sayi', { n })}</span></span>`;
 export const kilit = () => '<svg class="kilit" viewBox="0 0 24 24" aria-hidden="true"><path class="c-koyu" stroke-width="3" d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11"/><rect class="r-koyu" x="4" y="10.5" width="16" height="11.5" rx="3"/></svg>';
 
+/** Tam oyunun simgesi: kapaklı oyun kutusu. Kilitten biçimiyle ayrılır. */
+export const kutu = () => '<svg class="kutu" viewBox="0 0 24 24" aria-hidden="true"><rect class="r-koyu" x="1.5" y="3.5" width="21" height="6" rx="1.5"/><path class="r-koyu" d="M3.5 11h17v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle class="r-krem" cx="8.5" cy="18.4" r="1.6"/><circle class="r-krem" cx="12" cy="16.2" r="1.6"/><circle class="r-krem" cx="15.5" cy="14" r="1.6"/></svg>';
+
 const ISARET = { 1: 'M5 12.5l4.8 5L19.5 7', 0: 'M5.5 9h13M5.5 15.5h13', '-1': 'M6.5 6.5l11 11M17.5 6.5l-11 11' };
 export const isaret = (s) => `<svg class="isaret" viewBox="0 0 24 24" aria-hidden="true"><path d="${ISARET[s]}"/></svg>`;
 

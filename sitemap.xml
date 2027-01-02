@@ -538,4 +538,34 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://karacaismail.github.io/pipsworth/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://karacaismail.github.io/pipsworth/privacy.html"/>
   </url>
+  <url><loc>https://karacaismail.github.io/pipsworth/fiyat.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://karacaismail.github.io/pipsworth/fiyat.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karacaismail.github.io/pipsworth/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karacaismail.github.io/pipsworth/pricing.html"/>
+  </url>
+  <url><loc>https://karacaismail.github.io/pipsworth/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://karacaismail.github.io/pipsworth/fiyat.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karacaismail.github.io/pipsworth/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karacaismail.github.io/pipsworth/pricing.html"/>
+  </url>
+  <url><loc>https://karacaismail.github.io/pipsworth/kosullar.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://karacaismail.github.io/pipsworth/kosullar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karacaismail.github.io/pipsworth/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karacaismail.github.io/pipsworth/terms.html"/>
+  </url>
+  <url><loc>https://karacaismail.github.io/pipsworth/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://karacaismail.github.io/pipsworth/kosullar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karacaismail.github.io/pipsworth/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karacaismail.github.io/pipsworth/terms.html"/>
+  </url>
+  <url><loc>https://karacaismail.github.io/pipsworth/iade.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://karacaismail.github.io/pipsworth/iade.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karacaismail.github.io/pipsworth/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karacaismail.github.io/pipsworth/refunds.html"/>
+  </url>
+  <url><loc>https://karacaismail.github.io/pipsworth/refunds.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://karacaismail.github.io/pipsworth/iade.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karacaismail.github.io/pipsworth/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karacaismail.github.io/pipsworth/refunds.html"/>
+  </url>
 </urlset>

@@ -67,3 +67,22 @@ export function at(benim, rakip, rastgele = Math.random) {
   const rakipSira = Math.floor(rastgele() * YUZ_SAYISI);
   return { benimSira, rakipSira, sonuc: Math.sign(benim[benimSira] - rakip[rakipSira]) };
 }
+
+/** Puan toplamını korur. Sadece yüzlerin sırasını değiştiren aktarımları atlar. */
+export function puanTasimalari(zar) {
+  if (!gecerliMi(zar)) return [];
+  const imza = (z) => [...z].sort((a, b) => a - b).join(',');
+  const gorulen = new Set([imza(zar)]);
+  const secenekler = [];
+  for (const veren of zar.keys()) for (const alan of zar.keys()) {
+    if (veren === alan || !zar[veren] || zar[alan] === EN_COK_YUZ) continue;
+    const yeni = [...zar];
+    yeni[veren]--;
+    yeni[alan]++;
+    const anahtar = imza(yeni);
+    if (gorulen.has(anahtar)) continue;
+    gorulen.add(anahtar);
+    secenekler.push({ veren, alan, yeni });
+  }
+  return secenekler;
+}

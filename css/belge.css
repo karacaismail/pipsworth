@@ -15,6 +15,8 @@ body::before { content: ""; position: fixed; z-index: var(--kat-tepe); inset-blo
 .belge ul, .belge ol { padding-inline-start: 1.4em; }
 .belge p + ul, .belge p + ol, .belge ul + p, .belge ol + p { margin-top: var(--b2); }
 .belge a:not(.dugme) { color: inherit; font-weight: var(--yarikalin); text-underline-offset: var(--baglanti-bosluk); text-decoration-thickness: var(--baglanti-cizgi); }
+/* İnce bağlantı çizgisi klavye odağının kalın çizgisini inceltmesin. */
+[data-klavye] .belge a:not(.dugme):focus-visible { text-decoration: underline var(--odak-cizgi); text-underline-offset: var(--odak-bosluk); }
 .belge .dugme { margin-top: var(--b3); }
 .belge-ozet { font-size: var(--y-ara); font-weight: var(--yarikalin); line-height: var(--s-orta); }
 .belge-diller { display: flex; flex-wrap: wrap; gap: 0 var(--b5); padding: 0; list-style: none; }
@@ -23,3 +25,5 @@ body::before { content: ""; position: fixed; z-index: var(--kat-tepe); inset-blo
 .belge-diller a { display: inline-flex; align-items: center; min-height: var(--dokunma-az); font-family: var(--yazi); }
 /* Uygulama kabuğunda web sitesine özgü bölümler görünmez. */
 [data-kabuk] .yalniz-web { display: none; }
+/* Satış sayfaları yalnız web sitesindedir. Uygulamada ve eklentide bağlantıları görünmez. */
+[data-paket] .yalniz-site { display: none; }

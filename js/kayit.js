@@ -18,9 +18,10 @@ function temizle(ham, yedekli = true) {
   return v;
 }
 
-export const acikMi = (veri, i) => i === 0 || veri.yildiz[i - 1] > 0;
-/** Henüz geçilmemiş ilk rakip. Hepsi geçildiyse -1. */
-export const siradaki = (veri) => veri.yildiz.indexOf(0);
+/** sinir: oynanabilen rakip sayısı. Ücretsiz oyunda js/tam.js daha küçük verir. Sınırın ötesindeki yıldızlar kayıtta durur. */
+export const acikMi = (veri, i, sinir = RAKIPLER.length) => i < sinir && (i === 0 || veri.yildiz[i - 1] > 0);
+/** Sınır içinde henüz geçilmemiş ilk rakip. Hepsi geçildiyse -1. */
+export const siradaki = (veri, sinir = RAKIPLER.length) => veri.yildiz.slice(0, sinir).indexOf(0);
 
 export function kayitAc(depo) {
   const k = { veri: bosVeri(), kalici: true };

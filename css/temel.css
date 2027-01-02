@@ -55,7 +55,7 @@
 
   /* Oyun ekranlarının ölçüleri. Boyut sınıfları yalnız bu değerleri değiştirir. */
   --acilis-sutun: minmax(5.5rem, 2fr) minmax(0, 5fr); --acilis-karakter-en: 100%; --acilis-zar-en: 36rem; --acilis-pay: var(--b3); --karakter-gomme: 3.5rem;
-  --durak-resim: min(88%, 11rem); --durak-resim-son: min(88%, 13rem); --durak-ust: 1.75rem; --kilit-en: 1.125rem; --yildiz-en: 1.125rem;
+  --durak-resim: min(88%, 11rem); --durak-resim-son: min(88%, 13rem); --durak-ust: 1.75rem; --kilit-en: 1.125rem; --kutu-en: 1.375rem; --tam-dugme-en: 24rem; --not-soz-en: 10rem; --not-ic: min(var(--b4), 5vw); --dil-ic: min(var(--b4), 5vw); --dil-ara: min(var(--b2), 2.5vw); --dil-simge: min(var(--simge), 8vw); --yildiz-en: 1.125rem;
   --resim-tek-sutun: 6rem; --ebeveyn-sutun: min(100%, 17rem); --belge-en: 44rem;
   --resim-kurma: 4.5rem; --rakip-zar-en: 34rem;
   --siz-en-cok: 42rem; --siz-oran: 60%; --siz-ara: var(--b3); --siz-ust: var(--b4); --siz-alt: var(--b5); --y-siz: var(--y-orta);
@@ -87,7 +87,7 @@
   --isaret-cizgi: 3px; --isaret-bosluk: 3px;
   --cizgi: 2px; --cizgi-yildiz: 1.8; --cizgi-simge: 3.5; --cizgi-simge-ince: 1.5;
   --basma: 2px;
-  --cizgi-kesim: 10; --cizgi-kesim-hat: 14; --cizgi-kesim-hortum: 30; --cizgi-yol: 18;
+  --cizgi-kesim: 10; --cizgi-kesim-hat: 14; --cizgi-kesim-hortum: 30; --cizgi-yol: 18; --cizgi-tam: 0 30;
 
   /* Hareket */
   --egri: cubic-bezier(.65, 0, .35, 1);
@@ -220,7 +220,9 @@ h1, h2, h3 { line-height: var(--s-baslik); font-weight: var(--kalin); letter-spa
 
 /* Dil seçici. Düğme kapalı durumu, liste açılan paneli gösterir. */
 .dil { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
-.dil-dugme { gap: var(--b2); }
+/* Büyütülmüş yazıda boşluk ve simge ekrana göre daralır, dil adı ekrandan taşmaz. Normal yazıda ölçüler değişmez. */
+.dil-dugme { gap: var(--dil-ara); max-width: 100%; padding-inline: var(--dil-ic); }
+.dil-dugme svg { max-width: var(--dil-simge); }
 .dil-ad { font-family: var(--yazi); }
 .dil-simge, .dil-ok, .dil-tik { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: var(--cizgi); stroke-linecap: round; stroke-linejoin: round; }
 .dil-ok { transition: transform var(--sure) var(--egri); }

@@ -4,7 +4,7 @@ import { YEDEK_DIL, dilBul, dilSec, yon } from './diller.js';
 import { kur, m, aktifDil } from './ceviri.js';
 import { dilKaydi } from './kayit.js';
 import { seciciKur } from './secici.js';
-import { gonder, kabukOku, disBaglantilariBagla } from './yerel.js';
+import { gonder, kabukOku, sitedeMi, disBaglantilariBagla } from './yerel.js';
 import yedekSozluk from './dil-en.js';
 
 let depo = null;
@@ -16,10 +16,13 @@ const kok = document.documentElement;
 let zorla = dilBul(new URLSearchParams(location.search).get('dil'));
 export const kabuk = kabukOku(location.search);
 if (kabuk) kok.dataset.kabuk = kabuk;
+if (!sitedeMi(kabuk, location.protocol)) kok.dataset.paket = '';
 disBaglantilariBagla();
 /** Sayfalar arası bağlantıda taşınan parametreler: kabuk ve zorlanan dil. */
 const sorgu = () => { const p = new URLSearchParams(); if (kabuk) p.set('kabuk', kabuk); if (zorla) p.set('dil', zorla); const m2 = p.toString(); return m2 ? `?${m2}` : ''; };
-const SAYFALAR = { oyun: () => 'index.html', baski: () => 'yazdir.html', gizlilik: () => (aktifDil() === 'tr' ? 'gizlilik.html' : 'privacy.html') };
+const trEn = (tr, en) => () => (aktifDil() === 'tr' ? tr : en); // Türkçe dışındaki dillerde İngilizce sayfa açılır.
+const SAYFALAR = { oyun: () => 'index.html', baski: () => 'yazdir.html', gizlilik: trEn('gizlilik.html', 'privacy.html'),
+  fiyat: trEn('fiyat.html', 'pricing.html'), kosullar: trEn('kosullar.html', 'terms.html'), iade: trEn('iade.html', 'refunds.html') };
 const seciciler = [];
 
 const yukle = async (kod) => (kod === YEDEK_DIL ? yedekSozluk : (await import(`./dil-${kod}.js`)).default);

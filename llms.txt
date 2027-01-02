@@ -29,10 +29,11 @@ An opponent is passed when the player's die wins more of the 36 equally likely o
 
 ## Privacy
 
-- No accounts, ads, betting or purchases. The game collects no data.
-- Progress stays on this device only.
-- The game sends no information to any server. The web version only downloads its own files.
-- Only two things are stored, on the device: progress and the chosen language.
+- No accounts, ads, betting or subscriptions. The game collects no data.
+- The mobile app has a single one-time purchase. The web game has no purchases. The first 5 opponents are free in the app. The purchase opens the other 15. The app store takes the payment.
+- Progress is stored on this device.
+- You can play the mobile app without the internet. Only the purchase needs the internet. The game sends no information to any server. The web version only downloads its own files. The mobile app asks the store on the device for the price and the purchase status.
+- Progress and the chosen language are stored on the device only. The mobile app also stores whether the full game is open and whether a payment is waiting for approval.
 
 ## Languages
 
