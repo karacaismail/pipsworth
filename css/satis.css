@@ -1,0 +1,17 @@
+/* Satış sayfaları: fiyat, koşullar ve iade. Tokenlar css/temel.css, sayfa düzeni css/belge.css içindedir. */
+.belge-ust .satis-gezinti { gap: 0 var(--b4); }
+/* Bulunduğunuz sayfa kalın ve çizgisizdir. Klavye odağı kalın çizgidir, ikisi karışmaz. */
+.satis-gezinti [aria-current="page"] { font-weight: var(--agir); }
+.satis-gezinti [aria-current="page"]:not(:focus-visible) { text-decoration: none; }
+
+/* Fiyat bölümü: tek yüzey, tek ana eylem. */
+.satis-fiyat { margin-top: var(--b5); padding: var(--b5) var(--b4); border-radius: var(--kose); background: var(--tahta); }
+.belge .satis-fiyat h2 { margin-top: 0; }
+.satis-tutar { font-size: var(--y-buyuk); font-weight: var(--agir); line-height: var(--s-baslik); font-variant-numeric: tabular-nums; }
+
+/* Gövde bağlantısının ince çizgi kuralı odak çizgisini inceltmesin. */
+[data-klavye] .belge a:not(.dugme):focus-visible { text-decoration: underline var(--odak-cizgi); text-underline-offset: var(--odak-bosluk); }
+/* JavaScript kapalıyken klavye modu açılamaz. Odak çizgisini tarayıcının kendi kararı gösterir. */
+@media (scripting: none) {
+  a:focus-visible, .belge a:not(.dugme):focus-visible { text-decoration: underline var(--odak-cizgi); text-underline-offset: var(--odak-bosluk); }
+}
